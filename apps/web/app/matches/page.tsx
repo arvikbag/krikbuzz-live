@@ -77,7 +77,15 @@ function MatchesList() {
           action={q ? <Button variant="secondary" size="sm" onClick={() => window.history.replaceState(null, "", "/matches")}>Clear search</Button> : undefined}
         />
       )}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div
+        className={
+          filtered.length === 1
+            ? "grid max-w-2xl grid-cols-1 gap-4"
+            : filtered.length === 2
+              ? "grid grid-cols-1 gap-4 md:grid-cols-2"
+              : "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+        }
+      >
         {filtered.map((m) => (
           <MatchCard key={m.id} m={m} />
         ))}
