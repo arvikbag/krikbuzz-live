@@ -188,6 +188,18 @@ async function main() {
         startsAt: new Date(Date.now() + days * 24 * 3600 * 1000),
       },
     });
+    const existingQ = await prisma.predictionQuestion.findFirst({ where: { matchId: id, type: QuestionType.WINNER } });
+    if (!existingQ) {
+      await prisma.predictionQuestion.create({
+        data: {
+          matchId: id,
+          type: QuestionType.WINNER,
+          question: "Who will win the match?",
+          options: [a, b],
+          points: 10,
+        },
+      });
+    }
   }
 
   console.log("Seed complete. Demo match id:", match.id);

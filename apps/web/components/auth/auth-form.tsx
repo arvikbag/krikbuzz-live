@@ -127,9 +127,36 @@ function AuthFormInner({ mode }: { mode: "login" | "register" }) {
         )}
       </p>
       {isLogin && (
-        <p className="mt-3 text-center text-xs text-slate-500">
-          Demo account: demo@krikbuzz.live — credentials are listed in the README.
-        </p>
+        <div className="mt-4 rounded-xl border border-night-700/80 bg-night-950/60 p-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Quick demo sign-in</p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                form.setValue("email", "demo@krikbuzz.live", { shouldValidate: true });
+                form.setValue("password", "Demo123!", { shouldValidate: true });
+              }}
+            >
+              Demo Fan
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                form.setValue("email", "admin@krikbuzz.live", { shouldValidate: true });
+                form.setValue("password", "Admin123!", { shouldValidate: true });
+              }}
+            >
+              Admin
+            </Button>
+          </div>
+          <p className="mt-2 text-[11px] text-slate-500">
+            Fan: <span className="font-mono text-slate-400">demo@krikbuzz.live</span> · Admin: <span className="font-mono text-slate-400">admin@krikbuzz.live</span>
+          </p>
+        </div>
       )}
     </Card>
   );

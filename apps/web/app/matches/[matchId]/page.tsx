@@ -123,12 +123,25 @@ export default function MatchCentrePage() {
       {snapshot ? (
         <Scoreboard snapshot={snapshot} oversLimit={m.oversLimit} status={status} />
       ) : (
-        <Card className="p-6">
+        <Card className="p-5 sm:p-6">
           {status === "COMPLETED" ? (
-            <p className="text-sm text-slate-300">{m.result ?? "Match completed."}</p>
+            <p className="text-sm font-medium text-live">{m.result ?? "Match completed."}</p>
+          ) : status === "UPCOMING" ? (
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold text-white">Match hasn&apos;t started yet · {fmtDate(m.startsAt)} IST</p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Live ball-by-ball scoring begins at the toss. Pre-match win probability and predictions are already open.
+                </p>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <Button size="sm" onClick={() => changeTab("predictions")}>Predictions</Button>
+                <Button size="sm" variant="outline" onClick={() => changeTab("chat")}>Fan chat</Button>
+              </div>
+            </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-slate-200">{status === "UPCOMING" ? `Yet to start · ${fmtDate(m.startsAt)} IST` : "Connecting to live scoring…"}</p>
+              <p className="text-sm font-semibold text-slate-200">Connecting to live scoring…</p>
               <Skeleton className="h-16 w-full" />
             </div>
           )}
@@ -151,6 +164,17 @@ export default function MatchCentrePage() {
                     </div>
                   </Card>
                 </>
+              ) : status === "UPCOMING" ? (
+                <Card className="p-6">
+                  <p className="text-sm font-semibold text-white">Pre-match lobby</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                    Playing XIs, live batting/bowling cards, and the over-by-over tracker appear here once the first delivery is bowled.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Button size="sm" onClick={() => changeTab("predictions")}>Make a prediction</Button>
+                    <Button size="sm" variant="outline" onClick={() => changeTab("chat")}>Join fan chat</Button>
+                  </div>
+                </Card>
               ) : (
                 <Skeleton className="h-72 w-full" />
               )}

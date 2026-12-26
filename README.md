@@ -5,6 +5,9 @@ live match, every delivery is persisted with a per-match sequence number and bro
 Socket.IO, and the web app renders the live score, scorecard, commentary, statistics, predictions,
 fan chat, and an admin console. AI features are grounded in the verified match record.
 
+- **Live Web App (Vercel):** https://krikbuzz-arvik.vercel.app
+- **Live Match Centre:** https://krikbuzz-arvik.vercel.app/matches/demo
+- **Live API & WebSocket Server (Railway):** https://api-production-8d529572.up.railway.app
 - **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn-style components
 - **Backend:** Express, Socket.IO, Prisma, PostgreSQL, Zod-validated contracts (`packages/shared`)
 - **Auth:** JWT access tokens with refresh-token rotation (httpOnly cookie)
