@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, WifiOff, RefreshCw } from "lucide-react";
+import { AlertTriangle, WifiOff, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
 import { useMatch, useScorecard, useCommentary, useStats } from "@/lib/queries";
 import { useMatchStream } from "@/hooks/use-match-stream";
 import { Card, CardHeader, Tabs, Skeleton, ErrorState, Badge, LiveBadge, Button } from "@/components/ui";
@@ -37,6 +37,7 @@ export default function MatchCentrePage() {
   const commentary = useCommentary(matchId);
   const stats = useStats(matchId);
   const [tab, setTab] = useState<TabId>("live");
+  const [feedExpanded, setFeedExpanded] = useState(false);
 
   // Tabs are deep-linkable via the URL hash (e.g. /matches/demo#chat).
   useEffect(() => {
@@ -138,14 +139,14 @@ export default function MatchCentrePage() {
 
       <div role="tabpanel" aria-label={TABS.find((t) => t.value === tab)?.label} className="min-h-[400px]">
         {tab === "live" && (
-          <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-            <div className="space-y-5">
+          <div className="grid gap-5 lg:grid-cols-[1.05fr_1fr] lg:items-stretch">
+            <div className="space-y-4">
               {snapshot ? (
                 <>
                   <PlayersPanel snapshot={snapshot} />
                   <Card>
                     <CardHeader title="This over" subtitle="Last deliveries (newest on the right)" />
-                    <div className="px-4 py-4">
+                    <div className="px-4 py-3.5">
                       <RecentBalls balls={stream.balls} />
                     </div>
                   </Card>
@@ -154,15 +155,37 @@ export default function MatchCentrePage() {
                 <Skeleton className="h-72 w-full" />
               )}
             </div>
-            <Card>
-              <CardHeader
-                title="Ball by ball"
-                subtitle={`${stream.balls.length} deliveries · ${stream.replayedCount ? `${stream.replayedCount} replayed after reconnect · ` : ""}${stream.duplicatesIgnored} duplicates ignored`}
-              />
-              <div className="kbl-scroll max-h-[640px] overflow-y-auto px-4">
-                <BallFeed balls={stream.balls} commentaryByDelivery={commentaryByDelivery} limit={60} />
-              </div>
-            </Card>
+            <div className={feedExpanded ? "" : "lg:relative"}>
+              <Card className={feedExpanded ? "flex flex-col" : "flex flex-col lg:absolute lg:inset-0"}>
+                <CardHeader
+                  title="Ball by ball"
+                  subtitle={`${stream.balls.length} deliveries · ${stream.replayedCount ? `${stream.replayedCount} replayed after reconnect · ` : ""}${stream.duplicatesIgnored} duplicates ignored`}
+                />
+                <div className={feedExpanded ? "kbl-scroll max-h-[680px] overflow-y-auto px-4" : "kbl-scroll min-h-0 flex-1 overflow-y-auto px-4 max-h-[420px] lg:max-h-none"}>
+                  <BallFeed balls={stream.balls} commentaryByDelivery={commentaryByDelivery} limit={feedExpanded ? 60 : 8} />
+                </div>
+                <div className="flex items-center justify-between gap-2 border-t border-night-700/80 px-4 py-2.5">
+                  <Button variant="ghost" size="sm" onClick={() => setFeedExpanded((v) => !v)}>
+                    {feedExpanded ? (
+                      <>
+                        Show less <ChevronUp className="h-4 w-4" />
+                      </>
+                    ) : (
+                      <>
+                        See more <ChevronDown className="h-4 w-4" />
+                      </>
+                    )}
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => changeTab("commentary")}
+                    className="text-xs font-semibold text-live hover:underline"
+                  >
+                    Full commentary
+                  </button>
+                </div>
+              </Card>
+            </div>
           </div>
         )}
 
