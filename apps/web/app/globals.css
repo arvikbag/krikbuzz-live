@@ -8,7 +8,11 @@
 
 html,
 body {
-  background: #060d1a;
+  background-color: #060d1a;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(34, 224, 122, 0.09), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 90% 5%, rgba(56, 189, 248, 0.06), transparent 55%);
+  background-attachment: fixed;
   color: #e6edf7;
   -webkit-tap-highlight-color: transparent;
 }

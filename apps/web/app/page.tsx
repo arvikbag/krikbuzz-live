@@ -90,15 +90,29 @@ export default function HomePage() {
 
 function Hero({ featured, loading, error, onRetry }: { featured?: MatchSummary; loading: boolean; error: boolean; onRetry: () => void }) {
   return (
-    <section aria-labelledby="hero-heading" className="relative overflow-hidden rounded-3xl border border-night-700 bg-night-800 p-5 sm:p-8">
-      <div className="absolute inset-0 -z-0 opacity-[0.06]" aria-hidden style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "18px 18px" }} />
+    <section
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden rounded-3xl border border-night-700/90 bg-gradient-to-br from-night-800 via-night-900 to-night-950 p-5 shadow-card sm:p-8"
+    >
+      <div
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-live/10 blur-3xl"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        aria-hidden
+        style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #fff 1px, transparent 0)", backgroundSize: "20px 20px" }}
+      />
       <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-live">Krikbuzz Live</p>
-          <h1 id="hero-heading" className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Every ball, live.
+          <span className="inline-flex items-center gap-2 rounded-full border border-live/30 bg-live/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-live">
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-live" aria-hidden />
+            Krikbuzz Live · Match Centre
+          </span>
+          <h1 id="hero-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Every ball, <span className="bg-gradient-to-r from-live to-boundary bg-clip-text text-transparent">live.</span>
           </h1>
-          <p className="mt-3 max-w-xl text-sm text-slate-300 sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
             Ball-by-ball scores pushed over WebSockets, AI commentary grounded in the scorecard, win probabilities and a fan chat — all in one match centre.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -113,7 +127,7 @@ function Hero({ featured, loading, error, onRetry }: { featured?: MatchSummary; 
           </div>
         </div>
 
-        <div className="w-full lg:w-[360px]">
+        <div className="w-full lg:w-[370px]">
           {loading && <Skeleton className="h-44 w-full" />}
           {error && <ErrorState message="Featured match unavailable." onRetry={onRetry} />}
           {featured && !loading && <FeaturedScore m={featured} />}
@@ -126,32 +140,36 @@ function Hero({ featured, loading, error, onRetry }: { featured?: MatchSummary; 
 function FeaturedScore({ m }: { m: MatchSummary }) {
   const s = summaryView(m);
   const live = m.status === "LIVE";
+  const progress = s ? Math.min(100, Math.round(((m.oversLimit * 6 - (s.ballsLeft ?? 0)) / (m.oversLimit * 6)) * 100)) : 0;
   return (
-    <Link href={`/matches/${m.id}`} className="block rounded-2xl border border-night-600 bg-night-900 p-4 transition-colors hover:border-live/40">
+    <Link
+      href={`/matches/${m.id}`}
+      className="group block rounded-2xl border border-night-600/90 bg-night-950/80 p-4 shadow-card backdrop-blur transition-all duration-150 hover:-translate-y-0.5 hover:border-live/50"
+    >
       <div className="flex items-center justify-between text-xs text-slate-400">
-        <span>{m.teamA.shortName} v {m.teamB.shortName}</span>
+        <span className="font-semibold text-slate-300">{m.teamA.shortName} vs {m.teamB.shortName}</span>
         {live ? <LiveBadge /> : <span className="uppercase tracking-wider">{m.status.toLowerCase()}</span>}
       </div>
       {s ? (
         <>
-          <div className="mt-3 flex items-center gap-3">
+          <div className="mt-3.5 flex items-center gap-3.5">
             <TeamMark shortName={s.batting?.shortName ?? "—"} color={s.batting?.color} />
             <div>
-              <p className="font-mono text-3xl font-extrabold tabular-nums text-white">
-                {s.runs}/{s.wickets}
+              <p className="font-mono text-3xl font-extrabold tracking-tight tabular-nums text-white">
+                {s.runs}<span className="text-slate-400">/{s.wickets}</span>
               </p>
-              <p className="text-xs text-slate-400">
-                {s.batting?.name ?? ""} · {s.overs} ov · CRR {fmt2(s.runRate)}
+              <p className="mt-0.5 text-xs text-slate-400">
+                {s.batting?.name ?? ""} · <span className="font-mono text-slate-300">{s.overs} ov</span> · CRR <span className="font-mono text-live">{fmt2(s.runRate)}</span>
               </p>
             </div>
           </div>
           {s.target && (
-            <p className="mt-3 rounded-lg bg-night-800 px-3 py-2 text-xs text-slate-300">
-              Target {s.target} · need {Math.max(0, s.target - s.runs)} · RRR <span className="font-mono text-pitch">{fmt2(s.requiredRunRate)}</span>
+            <p className="mt-3 rounded-lg border border-night-700/80 bg-night-900/90 px-3 py-2 text-xs text-slate-300">
+              Target {s.target} · need <strong className="text-white">{Math.max(0, s.target - s.runs)}</strong> · RRR <span className="font-mono text-pitch">{fmt2(s.requiredRunRate)}</span>
             </p>
           )}
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-night-700" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(((m.oversLimit * 6 - (s.ballsLeft ?? 0)) / (m.oversLimit * 6)) * 100)}>
-            <div className="h-full bg-live" style={{ width: `${Math.min(100, Math.round(((m.oversLimit * 6 - (s.ballsLeft ?? 0)) / (m.oversLimit * 6)) * 100))}%` }} />
+          <div className="mt-3.5 h-1.5 overflow-hidden rounded-full bg-night-800" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+            <div className="h-full bg-gradient-to-r from-live to-boundary transition-all duration-500" style={{ width: `${progress}%` }} />
           </div>
         </>
       ) : (
@@ -202,11 +220,16 @@ function AiInsights({ match }: { match?: MatchSummary }) {
         {ai.isError && <p className="text-slate-400">Insights are temporarily unavailable.</p>}
         {ai.data && (
           <>
-            <p className="text-slate-200">
-              <span className="font-semibold text-live">{ai.data.teamA.shortName} {pct(ai.data.teamA.prob)}</span>
-              <span className="mx-2 text-slate-600">·</span>
-              <span className="font-semibold text-pitch">{pct(ai.data.teamB.prob)} {ai.data.teamB.shortName}</span>
-            </p>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span className="text-live">{ai.data.teamA.shortName} {pct(ai.data.teamA.prob)}</span>
+                <span className="text-pitch">{pct(ai.data.teamB.prob)} {ai.data.teamB.shortName}</span>
+              </div>
+              <div className="flex h-2 overflow-hidden rounded-full bg-night-900">
+                <div className="bg-live transition-all duration-500" style={{ width: pct(ai.data.teamA.prob) }} />
+                <div className="bg-pitch transition-all duration-500" style={{ width: pct(ai.data.teamB.prob) }} />
+              </div>
+            </div>
             <ul className="list-inside list-disc space-y-1 text-xs text-slate-400">
               {ai.data.factors.slice(0, 3).map((f) => (
                 <li key={f}>{f}</li>
@@ -255,8 +278,16 @@ function SectionHead({ id, title, icon, href }: { id: string; title: string; ico
 
 function QuickTile({ href, icon, title, text }: { href: string; icon: React.ReactNode; title: string; text: string }) {
   return (
-    <Link href={href} className="group rounded-2xl border border-night-700 bg-night-800 p-4 transition-colors hover:border-live/40">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-night-700 text-live">{icon}</span>
+    <Link
+      href={href}
+      className="group rounded-2xl border border-night-700/90 bg-gradient-to-b from-night-800/95 to-night-900/95 p-4 shadow-card transition-all duration-150 hover:-translate-y-0.5 hover:border-live/40"
+    >
+      <div className="flex items-center justify-between">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-night-600/80 bg-night-800 text-live transition-colors group-hover:border-live/40 group-hover:bg-live/10">
+          {icon}
+        </span>
+        <ArrowRight className="h-4 w-4 text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-live" aria-hidden />
+      </div>
       <p className="mt-3 text-sm font-semibold text-white">{title}</p>
       <p className="mt-0.5 text-xs text-slate-400">{text}</p>
     </Link>

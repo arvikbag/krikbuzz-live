@@ -41,8 +41,15 @@ export function BallFeed({
       {ordered.map((b) => {
         const chip = classifyBall(b);
         const text = commentaryByDelivery.get(b.eventId);
+        const highlight = b.isWicket
+          ? "bg-wicket/[0.06]"
+          : b.runsOffBat === 6
+            ? "bg-six/[0.06]"
+            : b.runsOffBat === 4
+              ? "bg-boundary/[0.05]"
+              : "";
         return (
-          <li key={b.eventId} className="flex gap-3 py-3" data-seq={b.seq}>
+          <li key={b.eventId} className={cn("flex gap-3 rounded-xl px-2 py-3 transition-colors", highlight)} data-seq={b.seq}>
             <div className="w-14 shrink-0 text-center">
               <p className="font-mono text-xs text-slate-400">
                 {b.over}.{b.ball}

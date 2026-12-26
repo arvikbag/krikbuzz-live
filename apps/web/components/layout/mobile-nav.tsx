@@ -28,7 +28,10 @@ export function MobileNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={cn("flex flex-col items-center gap-1 py-2.5 text-[10px] font-medium", active ? "text-live" : "text-slate-400")}
+                className={cn(
+                  "flex flex-col items-center gap-1 whitespace-nowrap py-2.5 text-[10px] font-medium transition-colors",
+                  active ? "text-live" : "text-slate-400 hover:text-slate-200"
+                )}
               >
                 <Icon className="h-5 w-5" aria-hidden />
                 {label}

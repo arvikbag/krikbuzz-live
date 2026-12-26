@@ -10,18 +10,18 @@ export const Button = React.forwardRef<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; size?: "sm" | "md" | "lg" }
 >(({ className, variant = "primary", size = "md", ...props }, ref) => {
   const variants: Record<ButtonVariant, string> = {
-    primary: "bg-live text-night-950 hover:bg-[#3cf08f] font-semibold",
-    secondary: "bg-night-700 text-slate-100 hover:bg-night-600 border border-night-600",
-    ghost: "text-slate-300 hover:bg-night-700 hover:text-white",
+    primary: "bg-live text-night-950 hover:bg-[#3cf08f] font-semibold shadow-[0_0_20px_-6px_rgba(34,224,122,0.55)]",
+    secondary: "bg-night-700/90 text-slate-100 hover:bg-night-600 border border-night-600",
+    ghost: "text-slate-300 hover:bg-night-700/80 hover:text-white",
     danger: "bg-wicket/90 text-white hover:bg-wicket",
-    outline: "border border-night-600 text-slate-200 hover:bg-night-700",
+    outline: "border border-night-600 bg-night-900/40 text-slate-200 hover:border-night-500 hover:bg-night-700/70",
   };
   const sizes = { sm: "h-8 px-3 text-xs", md: "h-10 px-4 text-sm", lg: "h-12 px-6 text-base" };
   return (
     <button
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live disabled:cursor-not-allowed disabled:opacity-50",
         variants[variant],
         sizes[size],
         className
@@ -33,7 +33,15 @@ export const Button = React.forwardRef<
 Button.displayName = "Button";
 
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-2xl border border-night-700 bg-night-800 shadow-card", className)} {...props} />;
+  return (
+    <div
+      className={cn(
+        "rounded-2xl border border-night-700/90 bg-gradient-to-b from-night-800/95 to-night-900/95 shadow-card backdrop-blur-sm",
+        className
+      )}
+      {...props}
+    />
+  );
 }
 
 export function CardHeader({ title, action, subtitle }: { title: React.ReactNode; action?: React.ReactNode; subtitle?: React.ReactNode }) {
