@@ -104,8 +104,9 @@ Everything below was run in this sandbox against a local single-instance API and
 | Browser cursor after admin reset | Verified: the stored cursor falls to the new sequence and live balls keep arriving. Before the fix, the client dropped new balls until the old sequence was passed |
 | Admin recent events panel | Added and rendered from `/admin/health` `recentEvents`; covered by the type check and build, not by a dedicated E2E check |
 | Next.js production build | Passes (13 routes) |
-| Docker images | **Not built or run** |
-| Redis adapter | Code path present; **not exercised** (no Redis server available here) |
+| Production deployment (Vercel + Railway) | Verified live: Vercel (`apps/web`) proxies `/api/v1/*` and `/health` to Railway (`apps/api` via `apps/api/Dockerfile`) + Railway PostgreSQL; all 11 web routes return HTTP 200, live Socket.IO `ball:new` events stream, and auth/predictions/Ask endpoints pass |
+| Docker images | `apps/api/Dockerfile` built and running in production on Railway (`node:20-bookworm-slim` + `openssl`) |
+| Redis adapter | Code path present; **not exercised** |
 | Real AI providers (Gemini, Groq, OpenRouter) | Code present; **not exercised** (no API keys). The default `AI_PROVIDER=local` is a deterministic fallback |
 
 Load-test scope: a custom Node Socket.IO script (not k6 or Artillery), 50 clients, 30 seconds, one
@@ -156,6 +157,11 @@ docs/         API, WebSocket, database, deployment docs; test evidence; screensh
 - Access tokens are short-lived (default 15 minutes). The refresh token is an httpOnly cookie.
 - Admin routes require the `ADMIN` role. Public registration cannot set a role.
 - Chat messages from uncertain moderation results are held for review, not broadcast, and never trigger an automatic ban.
+
+## AI usage log
+
+- **Development & debugging:** Used an AI coding assistant to fix Windows compatibility in `apps/api/scripts/local-pg.mjs` and `apps/api/package.json`, add `openssl` to `apps/api/Dockerfile` for Prisma, configure `trust proxy` and pre-match AI prediction baselines in `apps/api/src/modules/ai/ai.service.ts`, refine the Next.js UI layout (`apps/web`), and deploy/verify the frontend on Vercel and backend/PostgreSQL on Railway. All changes were reviewed, typechecked, built, and verified with the 53-test Vitest suite and live HTTP/WebSocket checks.
+- **In-app AI runtime logging:** Every commentary generation, Ask the Match response, and innings summary is recorded in the `AIInteraction` table (provider name, type, latency, success) and exposed via `/api/v1/admin/health` and `/admin`.
 
 ## Known limitations
 
