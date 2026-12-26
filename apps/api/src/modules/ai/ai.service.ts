@@ -1,8 +1,9 @@
 import { prisma } from "../../config/db";
 import { logger } from "../../config/logger";
+import { ApiError } from "../../middleware/error";
 import { buildContext } from "./context";
 import { getProvider, localProvider } from "./providers";
-import { computeWinPrediction } from "./model";
+import { computeWinPrediction, MODEL_VERSION } from "./model";
 import { getStats } from "../matches/matches.service";
 
 /* ── Ball commentary (async — never blocks the live score update) ─────── */
@@ -163,12 +164,27 @@ export async function getAIPrediction(matchId: string) {
     where: { id: matchId },
     include: { teamA: true, teamB: true },
   });
-  if (!match) throw new Error("Match not found");
-  const stats = await getStats(matchId);
+  if (!match) throw new ApiError(404, "NOT_FOUND", "Match not found");
   const innings = await prisma.innings.findFirst({
     where: { matchId, inningsNumber: match.currentInnings },
   });
-  if (!innings) throw new Error("Innings not started");
+  if (!innings) {
+    return {
+      teamA: { id: match.teamA.id, name: match.teamA.name, shortName: match.teamA.shortName, prob: 0.5 },
+      teamB: { id: match.teamB.id, name: match.teamB.name, shortName: match.teamB.shortName, prob: 0.5 },
+      projectedScore: 165,
+      projectedTeam: match.teamA.id,
+      factors: [
+        "Pre-match baseline — match has not started yet",
+        "Equal 50/50 win probability until the toss and first ball",
+      ],
+      confidence: 0.5,
+      modelVersion: MODEL_VERSION,
+      computedAt: new Date().toISOString(),
+      explanation: null,
+    };
+  }
+  const stats = await getStats(matchId);
 
   const prediction = computeWinPrediction({
     runs: innings.runs,

@@ -39,7 +39,12 @@ export const useQuestions = (matchId: string) =>
   useQuery({ queryKey: ["predictions", matchId], queryFn: () => apiGet<QuestionOption[]>(`/matches/${matchId}/predictions`) });
 
 export const useAiPrediction = (matchId: string) =>
-  useQuery({ queryKey: ["ai-predictions", matchId], queryFn: () => apiGet<AiPrediction>(`/matches/${matchId}/ai-predictions`) });
+  useQuery({
+    queryKey: ["ai-predictions", matchId],
+    queryFn: () => apiGet<AiPrediction>(`/matches/${matchId}/ai-predictions`),
+    refetchInterval: 15_000,
+    retry: 2,
+  });
 
 export const useChat = (matchId: string) =>
   useQuery({
