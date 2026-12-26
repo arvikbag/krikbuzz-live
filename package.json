@@ -1,0 +1,20 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Krikbuzz Live — AI-powered real-time cricket match centre",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@krikbuzz/api",
+    "dev:web": "npm run dev --workspace=@krikbuzz/web",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspace=@krikbuzz/api",
+    "db:setup": "npm run db:setup --workspace=@krikbuzz/api"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

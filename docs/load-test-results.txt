@@ -1,0 +1,28 @@
+Krikbuzz Live — 50-client Socket.IO load test (scripts/load-test.mjs)
+
+Command:  node scripts/load-test.mjs 50 30
+Target:   http://localhost:4000, match "demo", 30 s window, single local API instance
+Scope:    local single-instance evidence only. This is NOT deployment or production evidence.
+
+Latest run (final build: simulator resume fix, completed-match restart, reset reversal, chat broadcast rules):
+  clientsRequested 50, clientsConnected 50, ballsBroadcast 12, commonWindowBalls 12
+  seqWindow 19..30
+  latencyMs p50 26, p95 34, max 37
+  missingEventsTotal 0, duplicateEventsTotal 0, clientsWithCompleteStream 50
+  pass: true
+
+Run before the final build (same command, same host):
+  seqWindow 186..197, latencyMs p50 25, p95 38, max 46, missing 0, duplicates 0, pass: true
+
+Earlier run (before the replay payload and simulator innings-break fixes):
+  clientsConnected 50, ballsBroadcast 12, latencyMs p50 24, p95 35, max 39
+  missing 0, duplicates 0, pass: true
+
+Pass criteria: all clients connected, zero missing and zero duplicate seqs, p95 < 1000 ms.
+Latency is measured from the server's ball broadcast timestamp to client receipt on the same host.
+
+Final API build (after chat-moderation and admin-health edits), 2026-12-26 ~16:40 local:
+  clientsRequested 50, clientsConnected 50, seqWindow 28..39
+  latencyMs p50 27, p95 85, max 90
+  missingEventsTotal 0, duplicateEventsTotal 0, pass: true
+  Note: p95 varies between runs on this sandbox (34 ms and 85 ms on the same build). Single-instance local evidence only.

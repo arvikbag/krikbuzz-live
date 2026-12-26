@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #060d1a;
+  color: #e6edf7;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgba(34, 224, 122, 0.35);
+}
+
+/* Scrollbars for panels */
+.kbl-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #1f3554 transparent;
+}
+
+@keyframes kbl-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.live-dot {
+  animation: kbl-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+  * {
+    transition-duration: 0ms !important;
+  }
+}

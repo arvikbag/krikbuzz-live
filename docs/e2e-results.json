@@ -1,0 +1,123 @@
+{
+  "results": [
+    {
+      "name": "live: new deliveries appear without reload",
+      "ok": true,
+      "detail": "seq 14 → 15"
+    },
+    {
+      "name": "live: scoreboard rendered from server snapshot",
+      "ok": true,
+      "detail": "32/2"
+    },
+    {
+      "name": "ordering: no duplicate ball rows rendered",
+      "ok": true,
+      "detail": "15 rows"
+    },
+    {
+      "name": "tab Scorecard selectable",
+      "ok": true,
+      "detail": "#scorecard"
+    },
+    {
+      "name": "tab Commentary selectable",
+      "ok": true,
+      "detail": "#commentary"
+    },
+    {
+      "name": "tab Statistics selectable",
+      "ok": true,
+      "detail": "#stats"
+    },
+    {
+      "name": "tab Predictions selectable",
+      "ok": true,
+      "detail": "#predictions"
+    },
+    {
+      "name": "tab Chat selectable",
+      "ok": true,
+      "detail": "#chat"
+    },
+    {
+      "name": "statistics: run-rate chart renders",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline: user sees a stale/offline indicator",
+      "ok": true,
+      "detail": "Offline — scores may be stale"
+    },
+    {
+      "name": "reconnect: deliveries resume after network returns",
+      "ok": true,
+      "detail": "seq 17 → 20"
+    },
+    {
+      "name": "reconnect: no missing sequence numbers after replay",
+      "ok": true,
+      "detail": "window 18..20"
+    },
+    {
+      "name": "auth: registration signs in and lands on profile",
+      "ok": true,
+      "detail": "fan_4n431z"
+    },
+    {
+      "name": "predictions: first submission accepted (server confirmed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "predictions: UI locks question after answering",
+      "ok": true,
+      "detail": "open buttons=0"
+    },
+    {
+      "name": "predictions: duplicate submission rejected with 409",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "chat: message posted and visible in room",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ask: answer contains verified score",
+      "ok": true,
+      "detail": "India are 51/2 after 3.4 overs in innings 1. The current run rate is 13.91."
+    },
+    {
+      "name": "admin: dashboard loads for ADMIN role",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "authz: non-admin is refused on admin dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: bottom navigation visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home: renders live section and hero",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "at": "2026-12-26T16:35:08.496Z"
+}
